@@ -32,8 +32,6 @@ const Footer = () => {
 
     return () => ctx.revert();
   }, []);
-
-  const currentYear = new Date().getFullYear();
   return (
     <footer
       className="footer-section"

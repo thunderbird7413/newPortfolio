@@ -57,7 +57,7 @@ const Navbar = () => {
         &#9776; {/* Hamburger icon character */}
       </button>
       <ul className={`navbar-links ${isOpen ? 'open' : ''}`}>
-        <li className="navbar-item home-icon"><a href="#"><IoMdHome /></a></li>
+        <li className="navbar-item home-icon"><a href="/"><IoMdHome /></a></li>
         <li className="navbar-item"><a href="#services">SERVICES</a></li>
         <li className="navbar-item"><a href="#works">WORKS</a></li>
         <li className="navbar-item"><a href="#about">ABOUT</a></li>
