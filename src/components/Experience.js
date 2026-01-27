@@ -5,28 +5,28 @@ const Experience = () => {
   const experienceEntries = [
     {
       year: '2025 - Present',
+      title: 'GFG Campus Ambassador',
+      company: 'Geeks for Geeks',
+      description: 'Campus ambassador of Geeks for Geeks in my college.',
+    },
+    {
+      year: 'Summer Intern 2025',
       title: 'Backend Developer',
       company: 'Anugat AI',
       description: 'Developed backend architecture of 2 useful products.',
     },
     {
-      year: '2024',
-      title: 'Full Stack Developer',
-      company: 'UBA IIT Roorkee',
-      description: 'Built responsive user interfaces with modern JavaScript frameworks.',
+      year: '2025 - Present',
+      title: 'Founding Engineer',
+      company: 'yagya Industries',
+      description: 'Developed the Waste Management Automation Platform.',
     },
     {
-      year: '2023-MID',
-      title: 'Backend Developer',
-      company: 'Thomso IIT Roorkee',
-      description: 'Created and maintained the backend of the Thomso Website.',
-    },
-    {
-      year: '2023-START',
-      title: 'Mentor',
-      company: 'Physics Wallah',
-      description: 'Mentored a batch of students for their JEE preparation.',
-    },
+      year: 'All time',
+      title: 'Freelancer',
+      company: 'Collaborate with clients',
+      description: 'Developed end to end products for clients.',
+    }
   ];
 
   const timelineRef = useRef(null);
@@ -63,7 +63,7 @@ const Experience = () => {
     <section className="experience-section" id="experience">
       <div className="experience-container">
         <div className="section-label">
-          <span className="section-number">06</span> {/* Updated section number */}
+          <span className="section-number">04</span> {/* Updated section number */}
           <span className="section-title">EXPERIENCE</span>
         </div>
         <h2>My Journey</h2>

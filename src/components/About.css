@@ -1,13 +1,15 @@
 .about-section {
   padding: 6rem 2rem;
-  background-color: #05010d; /* Darker background */
-  background-image: url('https://images.unsplash.com/photo-1633432695542-b2c8e2b8a26c?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
-  background-size: cover;
+  background-color: #05010d;
+  /* Darker background */
+  background-image: url('../images/about.jpg');
   background-position: center;
   background-repeat: no-repeat;
   color: white;
-  position: relative; /* Needed for absolute positioning of pseudo-element */
-  overflow: hidden; /* Hide potential overflow from blur */
+  position: relative;
+  /* Needed for absolute positioning of pseudo-element */
+  overflow: hidden;
+  /* Hide potential overflow from blur */
 }
 
 .about-section::before {
@@ -17,42 +19,55 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(5, 1, 13, 0.8); /* Slightly darker overlay with opacity */
-  backdrop-filter: blur(5px); /* Apply blur effect */
-  -webkit-backdrop-filter: blur(5px); /* For Safari support */
-  z-index: 1; /* Place overlay above background image */
+  background: rgba(5, 1, 13, 0.8);
+  /* Slightly darker overlay with opacity */
+  backdrop-filter: blur(5px);
+  /* Apply blur effect */
+  -webkit-backdrop-filter: blur(5px);
+  /* For Safari support */
+  z-index: 1;
+  /* Place overlay above background image */
 }
 
 .about-container {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
-  gap: 4rem; /* Space between columns */
-  align-items: center; /* Vertically align items */
-  position: relative; /* Place content above the overlay */
+  gap: 4rem;
+  /* Space between columns */
+  align-items: center;
+  /* Vertically align items */
+  position: relative;
+  /* Place content above the overlay */
   z-index: 2;
 }
 
 .about-left {
-  flex: 1; /* Take up equal space */
-  display: flex; /* Use flex to center image */
+  flex: 1;
+  /* Take up equal space */
+  display: flex;
+  /* Use flex to center image */
   justify-content: center;
   align-items: center;
 }
 
 .about-image-placeholder {
   width: 100%;
-  max-width: 500px; /* Limit image size */
-  height: 400px; /* Placeholder height */
-  background-color: #444444; /* Placeholder background */
+  max-width: 500px;
+  /* Limit image size */
+  height: 500px;
+  /* Placeholder height */
+  background-color: #444444;
+  /* Placeholder background */
   border-radius: 8px;
-  background-image: url("https://images.unsplash.com/photo-1504593811423-6dd665756598?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background-image: url("../images/vinayak.jpg");
   background-position: center;
   background-size: cover;
 }
 
 .about-right {
-  flex: 1; /* Take up equal space */
+  flex: 1;
+  /* Take up equal space */
 }
 
 .section-label {
@@ -61,7 +76,8 @@
   margin-bottom: 1rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #aaaaaa; /* Lighter color for label */
+  color: #aaaaaa;
+  /* Lighter color for label */
 }
 
 .section-number {
@@ -93,7 +109,8 @@
 .about-right p {
   font-size: 1.1rem;
   line-height: 1.6;
-  color: #cccccc; /* Lighter color for paragraph */
+  color: #cccccc;
+  /* Lighter color for paragraph */
   margin-bottom: 2rem;
 }
 
@@ -119,16 +136,19 @@
 /* Responsive adjustments */
 @media (max-width: 900px) {
   .about-container {
-    flex-direction: column; /* Stack columns on smaller screens */
+    flex-direction: column;
+    /* Stack columns on smaller screens */
     gap: 3rem;
   }
 
   .about-left {
-    order: 2; /* Place image below text on smaller screens */
+    order: 2;
+    /* Place image below text on smaller screens */
   }
 
   .about-right {
-    order: 1; /* Place text above image on smaller screens */
+    order: 1;
+    /* Place text above image on smaller screens */
   }
 
   .about-image-placeholder {
@@ -156,4 +176,4 @@
   .about-right h2 {
     font-size: 1.8rem;
   }
-} 
+}

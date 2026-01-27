@@ -1,6 +1,7 @@
 .works-section {
   padding: 6rem 2rem;
-  background-color: #000103; /* Keeping the user's background color */
+  background-color: #000103;
+  /* Keeping the user's background color */
   color: white;
 }
 
@@ -12,10 +13,12 @@
 .section-label {
   display: flex;
   align-items: center;
-  margin-bottom: 3rem; /* More space below label */
+  margin-bottom: 3rem;
+  /* More space below label */
   font-size: 0.9rem;
   font-weight: 600;
-  color: #aaaaaa; /* Lighter color for label */
+  color: #aaaaaa;
+  /* Lighter color for label */
 }
 
 .section-number {
@@ -49,34 +52,42 @@
 .featured-project {
   display: flex;
   align-items: center;
-  gap: 4rem; /* Space between image and details */
-  margin-bottom: 6rem; /* Space between featured projects */
+  gap: 4rem;
+  /* Space between image and details */
+  margin-bottom: 6rem;
+  /* Space between featured projects */
 }
 
 .featured-project:last-child {
-  margin-bottom: 0; /* No bottom margin for the last project */
+  margin-bottom: 0;
+  /* No bottom margin for the last project */
 }
 
 .project-image {
-  flex: 1; /* Take up equal space */
+  flex: 1;
+  /* Take up equal space */
 }
 
 .project-image img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px; /* Example styling, adjust as needed */
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* Add subtle shadow */
+  border-radius: 8px;
+  /* Example styling, adjust as needed */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  /* Add subtle shadow */
 }
 
 .project-details {
-  flex: 1; /* Take up equal space */
+  flex: 1;
+  /* Take up equal space */
 }
 
 .project-label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #aaaaaa; /* Lighter color for label */
+  color: #aaaaaa;
+  /* Lighter color for label */
   margin-bottom: 0.5rem;
 }
 
@@ -89,21 +100,25 @@
 .project-details p {
   font-size: 1.1rem;
   line-height: 1.6;
-  color: #cccccc; /* Lighter color for description */
+  color: #cccccc;
+  /* Lighter color for description */
   margin-bottom: 1.5rem;
 }
 
 .project-technologies {
   display: flex;
-  flex-wrap: wrap; /* Allow tags to wrap */
-  gap: 0.8rem; /* Space between technology tags */
+  flex-wrap: wrap;
+  /* Allow tags to wrap */
+  gap: 0.8rem;
+  /* Space between technology tags */
   margin-bottom: 1.5rem;
 }
 
 .technology-tag {
   display: inline-block;
   padding: 0.4rem 0.8rem;
-  background-color: rgba(46, 46, 46, 0.8); /* Semi-transparent dark background for tags */
+  background-color: rgba(46, 46, 46, 0.8);
+  /* Semi-transparent dark background for tags */
   color: white;
   font-size: 0.8rem;
   font-weight: 600;
@@ -112,8 +127,10 @@
 
 .project-links {
   display: flex;
-  gap: 1.5rem; /* Space between icons */
-  font-size: 1.5rem; /* Size of the icons */
+  gap: 1.5rem;
+  /* Space between icons */
+  font-size: 1.5rem;
+  /* Size of the icons */
 }
 
 .project-links a {
@@ -122,29 +139,34 @@
 }
 
 .project-links a:hover {
-  color: #aaaaaa; /* Lighter color on hover */
+  color: #aaaaaa;
+  /* Lighter color on hover */
 }
 
 /* Alternating image position */
 .featured-project.right-image .project-image {
-  order: 2; /* Place image on the right */
+  order: 2;
+  /* Place image on the right */
 }
 
 .featured-project.right-image .project-details {
-  order: 1; /* Place details on the left */
+  order: 1;
+  /* Place details on the left */
 }
 
 /* Responsive adjustments */
 @media (max-width: 900px) {
   .featured-project {
-    flex-direction: column; /* Stack image and details vertically */
+    flex-direction: column;
+    /* Stack image and details vertically */
     gap: 2rem;
     margin-bottom: 4rem;
   }
 
   .featured-project.right-image .project-image,
   .featured-project.right-image .project-details {
-    order: 1; /* Reset order for stacking */
+    order: 1;
+    /* Reset order for stacking */
   }
 
   .project-image img {
@@ -152,12 +174,14 @@
   }
 
   .project-details {
-    text-align: center; /* Center text on smaller screens */
+    text-align: center;
+    /* Center text on smaller screens */
   }
 
   .project-technologies,
   .project-links {
-    justify-content: center; /* Center tags and links */
+    justify-content: center;
+    /* Center tags and links */
   }
 
   .project-details h3 {
@@ -173,7 +197,7 @@
   .works-section {
     padding: 4rem 1rem;
   }
-  
+
   .featured-project {
     margin-bottom: 3rem;
   }
@@ -181,4 +205,29 @@
   .project-details h3 {
     font-size: 1.5rem;
   }
-} 
+}
+
+/* View More Button Styles */
+.view-more-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 4rem;
+}
+
+.view-more-button {
+  padding: 1rem 3rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  background-color: transparent;
+  border: 1px solid white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.view-more-button:hover {
+  background-color: white;
+  color: #000103;
+}

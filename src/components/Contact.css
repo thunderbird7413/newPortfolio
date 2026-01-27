@@ -1,14 +1,17 @@
 .contact-section {
   padding: 6rem 2rem;
-  background-color: #02000c; /* Dark background from user's last edit */
+  background-color: #02000c;
+  /* Dark background from user's last edit */
   color: white;
   /* Add background image and properties */
-  background-image: url('https://images.unsplash.com/photo-1483104879057-379b6c2fe5a2?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Example background image */
+  background-image: url('../images/contact.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  position: relative; /* Needed for absolute positioning of pseudo-element */
-  overflow: hidden; /* Hide potential overflow from blur */
+  position: relative;
+  /* Needed for absolute positioning of pseudo-element */
+  overflow: hidden;
+  /* Hide potential overflow from blur */
 }
 
 .contact-section::before {
@@ -18,28 +21,35 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(2, 0, 12, 0.7); /* Dark overlay with opacity */
-  backdrop-filter: blur(5px); /* Apply blur effect */
-  -webkit-backdrop-filter: blur(5px); /* For Safari support */
-  z-index: 1; /* Place overlay above background image */
+  background: rgba(2, 0, 12, 0.7);
+  /* Dark overlay with opacity */
+  backdrop-filter: blur(5px);
+  /* Apply blur effect */
+  -webkit-backdrop-filter: blur(5px);
+  /* For Safari support */
+  z-index: 1;
+  /* Place overlay above background image */
 }
 
 .contact-container {
   max-width: 1000px;
   margin: 0 auto;
   text-align: left;
-  position: relative; /* Place content above the overlay */
+  position: relative;
+  /* Place content above the overlay */
   z-index: 2;
 }
 
 .section-label {
   display: flex;
   align-items: center;
-  justify-content: center; /* Center label */
+  justify-content: center;
+  /* Center label */
   margin-bottom: 3rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #aaaaaa; /* Lighter color for label */
+  color: #aaaaaa;
+  /* Lighter color for label */
 }
 
 .section-number {
@@ -63,11 +73,13 @@
 
 .contact-layout {
   display: flex;
-  gap: 4rem; /* Space between columns */
+  gap: 4rem;
+  /* Space between columns */
 }
 
 .contact-info-block {
-  flex: 1; /* Take up equal space */
+  flex: 1;
+  /* Take up equal space */
 }
 
 .contact-info-block h2 {
@@ -80,18 +92,21 @@
 .contact-info-block p {
   font-size: 1.1rem;
   line-height: 1.6;
-  color: #cccccc; /* Lighter color for text */
+  color: #cccccc;
+  /* Lighter color for text */
   margin-bottom: 1rem;
 }
 
 .contact-form-block {
-  flex: 1; /* Take up equal space */
+  flex: 1;
+  /* Take up equal space */
 }
 
 .contact-form-block p {
-   font-size: 1.1rem;
+  font-size: 1.1rem;
   line-height: 1.6;
-  color: #cccccc; /* Lighter color for description above form */
+  color: #cccccc;
+  /* Lighter color for description above form */
   margin-bottom: 2rem;
 }
 
@@ -103,7 +118,8 @@
   display: block;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #aaaaaa; /* Lighter color for labels */
+  color: #aaaaaa;
+  /* Lighter color for labels */
   margin-bottom: 0.5rem;
 }
 
@@ -113,12 +129,15 @@
 .contact-form textarea {
   width: 100%;
   padding: 0.8rem;
-  background-color: transparent; /* Transparent background */
+  background-color: transparent;
+  /* Transparent background */
   border: none;
-  border-bottom: 1px solid #444444; /* Underline style border */
+  border-bottom: 1px solid #444444;
+  /* Underline style border */
   color: white;
   font-size: 1rem;
-  box-sizing: border-box; /* Include padding in width */
+  box-sizing: border-box;
+  /* Include padding in width */
 }
 
 .contact-form input[type="text"]:focus,
@@ -126,21 +145,26 @@
 .contact-form select:focus,
 .contact-form textarea:focus {
   outline: none;
-  border-bottom-color: white; /* Highlight underline on focus */
+  border-bottom-color: white;
+  /* Highlight underline on focus */
 }
 
 .contact-form select {
-  appearance: none; /* Remove default select arrow */
+  appearance: none;
+  /* Remove default select arrow */
   -webkit-appearance: none;
-  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20fill%3D%22%23aaaaaa%22%20d%3D%22M5%206l5%205%205-5%202%202-7%207-7-7z%22%2F%3E%3C%2Fsvg%3E'); /* Custom arrow */
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20fill%3D%22%23aaaaaa%22%20d%3D%22M5%206l5%205%205-5%202%202-7%207-7-7z%22%2F%3E%3C%2Fsvg%3E');
+  /* Custom arrow */
   background-repeat: no-repeat;
   background-position: right 0.8rem center;
-  padding-right: 2.5rem; /* Make space for the arrow */
+  padding-right: 2.5rem;
+  /* Make space for the arrow */
 }
 
 .submit-button {
   display: inline-block;
-  padding: 0.8rem 3rem; /* Increased padding */
+  padding: 0.8rem 3rem;
+  /* Increased padding */
   border: 1px solid white;
   color: white;
   background-color: transparent;
@@ -161,7 +185,8 @@
 /* Responsive adjustments */
 @media (max-width: 900px) {
   .contact-layout {
-    flex-direction: column; /* Stack columns on smaller screens */
+    flex-direction: column;
+    /* Stack columns on smaller screens */
     gap: 3rem;
   }
 
@@ -183,4 +208,4 @@
   .contact-info-block h2 {
     font-size: 1.8rem;
   }
-} 
+}

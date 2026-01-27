@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useLayoutEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Services.css';
 import { IoCubeSharp } from "react-icons/io5";
 import { GiStoneSphere } from "react-icons/gi";
@@ -6,12 +8,37 @@ import { IoDiamondSharp } from "react-icons/io5";
 import { TbHexagon3D } from "react-icons/tb";
 import { FaCloud } from "react-icons/fa";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const Services = () => {
   const [openIndex, setOpenIndex] = useState(null); // State to track the open item index
+  const sectionRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(sectionRef.current,
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%", // Animates when top of section hits 80% viewport height
+            once: true
+          }
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const servicesList = [
-    { icon: <IoCubeSharp style={{ fontSize: '2rem' }}/>,
-      name: 'Full Stack Development', 
+    {
+      icon: <IoCubeSharp style={{ fontSize: '2rem' }} />,
+      name: 'Full Stack Development',
       description: 'Building robust web apps with modern frameworks, seamless APIs, and scalable architectures.',
       subItems: [
         "End-to-end web app architecture",
@@ -21,8 +48,9 @@ const Services = () => {
         "Scalable codebase using modern frameworks"
       ]
     },
-    { icon: <GiStoneSphere style={{ fontSize: '2rem' }}/>,
-      name: 'Frontend Development', 
+    {
+      icon: <GiStoneSphere style={{ fontSize: '2rem' }} />,
+      name: 'Frontend Development',
       description: 'Crafting responsive, pixel-perfect interfaces using React, Next.js, Tailwind CSS, and more.',
       subItems: [
         "Modern UI with React or Next.js",
@@ -32,8 +60,9 @@ const Services = () => {
         "Interactive animations and transitions"
       ]
     },
-    { icon: <IoDiamondSharp style={{ fontSize: '2rem' }}/>,
-      name: 'Backend Development', 
+    {
+      icon: <IoDiamondSharp style={{ fontSize: '2rem' }} />,
+      name: 'Backend Development',
       description: 'Designing efficient backend systems using Node.js, Express, MongoDB, and RESTful APIs.',
       subItems: [
         "Node.js, Express, and database systems",
@@ -43,8 +72,9 @@ const Services = () => {
         "Serverless functions & cloud hosting"
       ]
     },
-    { icon: <TbHexagon3D style={{ fontSize: '2rem' }}/>,
-      name: ' Custom Software Solutions', 
+    {
+      icon: <TbHexagon3D style={{ fontSize: '2rem' }} />,
+      name: ' Custom Software Solutions',
       description: 'End-to-end development of tailored applications, dashboards, automation tools, and SaaS platforms.',
       subItems: [
         "Business dashboards & admin panels",
@@ -54,8 +84,9 @@ const Services = () => {
         "Cloud-based scalable apps"
       ]
     },
-    { icon: <IoCubeSharp style={{ fontSize: '2rem' }}/>,
-      name: 'UI/UX Design', 
+    {
+      icon: <IoCubeSharp style={{ fontSize: '2rem' }} />,
+      name: 'UI/UX Design',
       description: 'Wireframing, prototyping, and designing intuitive user experiences with a focus on us',
       subItems: [
         "Wireframing and prototyping",
@@ -65,7 +96,6 @@ const Services = () => {
         "Consistency across devices"
       ]
     },
-    ,
     {
       icon: <FaCloud style={{ fontSize: '2rem' }} />,
       name: 'Cloud Services',
@@ -85,7 +115,11 @@ const Services = () => {
   };
 
   return (
-    <section className="services-section" id="services">
+    <section
+      className="services-section"
+      id="services"
+      ref={sectionRef}
+    >
       <div className="services-container">
         <div className="services-left">
           <div className="section-label">
@@ -94,14 +128,14 @@ const Services = () => {
           </div>
           <h2>Empowering You with Smart Solutions.</h2>
           <button className="learn-more-button">
-            GO AHEAD 
+            GO AHEAD
           </button>
         </div>
         <div className="services-right">
           <ul className="services-list">
             {servicesList.map((service, index) => (
-              <li 
-                key={index} 
+              <li
+                key={index}
                 className={`service-item ${openIndex === index ? 'open' : ''}`}
                 onClick={() => handleItemClick(index)} // Add click handler
               >
@@ -131,4 +165,4 @@ const Services = () => {
   );
 };
 
-export default Services; 
+export default Services;
