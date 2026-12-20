@@ -1,40 +1,10 @@
-import React, { useRef, useLayoutEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
 import './Footer.css';
 import { FaInstagram, FaTwitter, FaLinkedin } from 'react-icons/fa'; // Import social icons
 
 const Footer = () => {
-  const footerRef = useRef(null);
-
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: footerRef.current,
-          start: "top 95%",
-          once: true
-        }
-      });
-
-      tl.from("p", { opacity: 0, y: 20, duration: 0.8, ease: "power3.out" })
-        .from(".social-icons a", {
-          opacity: 0,
-          y: 20,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: "power3.out"
-        }, "-=0.6");
-
-    }, footerRef);
-
-    return () => ctx.revert();
-  }, []);
   return (
-    <footer
-      className="footer-section"
-      ref={footerRef}
-    >
+    <footer className="footer-section">
       <div className="footer-container">
         <p>Connect with me on social media</p>
         <div className="social-icons">

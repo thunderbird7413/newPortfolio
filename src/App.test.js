@@ -123,8 +123,12 @@ test('links projects to the supplied live demos and Nasiko pull request', () => 
     ['Chalkline', 'Chalkline live demo', 'https://collaborativewhiteboard-2vr4.onrender.com/'],
     ['SettleFlow', 'SettleFlow live demo', 'https://settleflow-4u0w.onrender.com/'],
     ['Ledgerline', 'Ledgerline live demo', 'https://zamp-ai-ps1.onrender.com/'],
+    ['Career Path Finder', 'Career Path Finder live demo', 'https://career-path-finder.vercel.app/'],
     ['Apple 2.0', 'Apple 2.0 live demo', 'https://apple-second-gen.vercel.app/'],
     ['McDonald’s 2.0', 'McDonald’s 2.0 live demo', 'https://mcdonalds-second-gen.vercel.app/'],
+    ['Cinequest', 'Cinequest live demo', 'https://cinequest.vercel.app/'],
+    ['Yagya Industries', 'Yagya Industries live demo', 'https://www.yagyaindustries.com/'],
+    ['UBA IITR', 'UBA IITR live demo', 'https://uba.iitr.ac.in/'],
   ];
 
   projectLinks.forEach(([title, linkName, url]) => {

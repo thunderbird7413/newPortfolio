@@ -8,7 +8,6 @@ import Cinequest from "../images/Cinequest.png";
 import UBA from "../images/UBA.png";
 import McDonalds from "../images/McDonalds.png";
 import Yagya from "../images/yagya.png";
-gsap.registerPlugin(ScrollTrigger);
 
 const Works = () => {
   const [expandedProject, setExpandedProject] = useState(null);
@@ -95,7 +94,7 @@ const Works = () => {
       technologies: ['MERN Stack', 'AI', 'MongoDB', 'React.js', 'Node.js'],
       imageUrl: CareerPathFinder, // Placeholder image URL
       githubLink: null,
-      liveLink: null,
+      liveLink: 'https://career-path-finder.vercel.app/',
     },
     {
       label: 'Interactive Website Redesign',
@@ -122,61 +121,40 @@ const Works = () => {
       technologies: ['React.js', 'Web APIs'],
       imageUrl: Cinequest, // Placeholder image URL
       githubLink: null,
+      liveLink: 'https://cinequest.vercel.app/',
+    },
+    {
+      label: 'Waste Management Platform',
+      title: 'Yagya Industries',
+      description: 'Built a waste management automation platform enabling users to schedule doorstep pickups via web and WhatsApp (Meta Cloud API).',
+      technologies: ['Next.js', 'Tailwind CSS', 'Node.js', 'MongoDB', 'SEO Optimization', 'Responsive Design'],
+      imageUrl: Yagya,
+      imageAlt: 'Yagya Industries project screenshot',
+      githubLink: null,
+      liveLink: 'https://www.yagyaindustries.com/',
+    },
+    {
+      label: '3D Geospatial Analytics',
+      title: 'Astriverse',
+      description: 'A platform that helps decision-makers derive insights, collaborate, and communicate findings through an interactive 3D interface for visualizing complex datasets.',
+      technologies: ['Next.js', 'Three.js', 'Threebox', 'Mapbox GL JS', 'Node.js', 'Express.js', 'Socket.IO', 'MongoDB'],
+      imageUrl: Astriverse,
+      githubLink: null,
       liveLink: null,
-    }
+    },
+    {
+      label: 'Rural Development Platform',
+      title: 'UBA IITR',
+      description: 'Developing and automating key modules of the UBA website, including secure authentication, database integration, and RESTful APIs using Node.js, Express.js, and MongoDB. Improved data management and accessibility for a rural development initiative.',
+      technologies: ['React.js', 'MongoDB', 'Node.js', 'Express.js'],
+      imageUrl: UBA,
+      githubLink: null,
+      liveLink: 'https://uba.iitr.ac.in/',
+    },
   ];
 
-  const [visibleProjects, setVisibleProjects] = useState(4);
-  const totalProjects = featuredProjects.length;
-
-  const toggleVisibleProjects = () => {
-    setVisibleProjects(prevVisible => (prevVisible === 4 ? totalProjects : 4));
-  };
-
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          once: true
-        }
-      });
-
-      // Animate section label
-      tl.from(".section-label", { opacity: 0, x: -30, duration: 0.8, ease: "power3.out" });
-
-      // Animate projects with alternating directions
-      const projects = gsap.utils.toArray(".featured-project");
-      projects.forEach((project, i) => {
-        gsap.from(project, {
-          scrollTrigger: {
-            trigger: project,
-            start: "top 80%",
-            toggleActions: "play none none reverse"
-          },
-          opacity: 0,
-          x: i % 2 === 0 ? -100 : 100, // Left for even (0, 2...), Right for odd (1, 3...)
-          duration: 1,
-          ease: "power3.out"
-        });
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [visibleProjects]); // Re-run when visibleProjects changes
-
-  // Refresh ScrollTrigger when projects expand/collapse
-  useLayoutEffect(() => {
-    ScrollTrigger.refresh();
-  }, [visibleProjects]);
-
   return (
-    <section
-      className="works-section"
-      id="works"
-      ref={sectionRef}
-    >
+    <section className="works-section" id="works">
       <div className="works-container">
         <div className="section-label">
           <span className="section-number">02</span>

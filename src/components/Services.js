@@ -1,6 +1,4 @@
-import React, { useState, useRef, useLayoutEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useState } from 'react';
 import './Services.css';
 
 const skillGroups = [
@@ -82,8 +80,6 @@ const skillGroups = [
     projectNote: 'omegaUp · OpenStreetMap (3DMR)',
   },
 ];
-
-gsap.registerPlugin(ScrollTrigger);
 
 const Services = () => {
   const [activeGroupIndex, setActiveGroupIndex] = useState(0);
