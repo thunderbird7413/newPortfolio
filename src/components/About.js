@@ -1,9 +1,40 @@
-import React from 'react';
+import React, { useRef, useLayoutEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './About.css';
 
+gsap.registerPlugin(ScrollTrigger);
+
 const About = () => {
+  const sectionRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true
+        }
+      });
+
+      tl.from(".about-image-placeholder", { opacity: 0, scale: 0.9, duration: 1, ease: "power3.out" })
+        .from(".section-label", { opacity: 0, x: -30, duration: 0.8, ease: "power3.out" }, "-=0.5")
+        .from("h2", { opacity: 0, y: 30, duration: 0.8, ease: "power3.out" }, "-=0.6")
+        .from("p", { opacity: 0, y: 20, duration: 0.8, ease: "power3.out" }, "-=0.6")
+        .from(".contact-button", { opacity: 0, y: 20, duration: 0.6, ease: "power3.out" }, "-=0.6");
+
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="about-section" id="about">
+    <section
+      className="about-section"
+      id="about"
+      ref={sectionRef}
+    >
       <div className="about-container">
         <div className="about-left">
           <div className="about-photo-frame">
@@ -35,4 +66,4 @@ const About = () => {
   );
 };
 
-export default About; 
+export default About;

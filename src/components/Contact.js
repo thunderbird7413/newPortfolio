@@ -45,7 +45,11 @@ const Contact = () => {
   };
 
   return (
-    <section className="contact-section" id="contact">
+    <section
+      className="contact-section"
+      id="contact"
+      ref={sectionRef}
+    >
       <div className="contact-container">
         <div className="section-label">
           <span className="section-number">05</span>
@@ -65,21 +69,12 @@ const Contact = () => {
               <input type="text" name="_gotcha" tabIndex="-1" autoComplete="off" hidden />
               <div className="form-group">
                 <label htmlFor="name">What is your name *</label>
-                <input type="text" id="name" name="name" required />
+                <input type="text" id="name" name="from_name" required />
               </div>
               <div className="form-group">
                 <label htmlFor="email">Your email address *</label>
                 <input type="email" id="email" name="email" required />
               </div>
-              {/* <div className="form-group">
-                <label htmlFor="subject">Select one...</label>
-                <select id="subject" name="subject">
-                  <option value="">Select one...</option>
-                  <option value="services">Services Inquiry</option>
-                  <option value="project">Project Proposal</option>
-                  <option value="other">Other</option>
-                </select>
-              </div> */}
               <div className="form-group">
                 <label htmlFor="message">Tell us about your project *</label>
                 <textarea id="message" name="message" rows="4" required></textarea>

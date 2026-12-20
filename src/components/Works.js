@@ -7,10 +7,14 @@ import Apple from "../images/Apple.png";
 import Cinequest from "../images/Cinequest.png";
 import UBA from "../images/UBA.png";
 import McDonalds from "../images/McDonalds.png";
+import Yagya from "../images/yagya.png";
+gsap.registerPlugin(ScrollTrigger);
+
 const Works = () => {
   const [expandedProject, setExpandedProject] = useState(null);
 
   const featuredProjects = [
+
     {
       label: 'Hackathon Winner',
       title: 'Nasiko',
@@ -122,8 +126,57 @@ const Works = () => {
     }
   ];
 
+  const [visibleProjects, setVisibleProjects] = useState(4);
+  const totalProjects = featuredProjects.length;
+
+  const toggleVisibleProjects = () => {
+    setVisibleProjects(prevVisible => (prevVisible === 4 ? totalProjects : 4));
+  };
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true
+        }
+      });
+
+      // Animate section label
+      tl.from(".section-label", { opacity: 0, x: -30, duration: 0.8, ease: "power3.out" });
+
+      // Animate projects with alternating directions
+      const projects = gsap.utils.toArray(".featured-project");
+      projects.forEach((project, i) => {
+        gsap.from(project, {
+          scrollTrigger: {
+            trigger: project,
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+          },
+          opacity: 0,
+          x: i % 2 === 0 ? -100 : 100, // Left for even (0, 2...), Right for odd (1, 3...)
+          duration: 1,
+          ease: "power3.out"
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [visibleProjects]); // Re-run when visibleProjects changes
+
+  // Refresh ScrollTrigger when projects expand/collapse
+  useLayoutEffect(() => {
+    ScrollTrigger.refresh();
+  }, [visibleProjects]);
+
   return (
-    <section className="works-section" id="works">
+    <section
+      className="works-section"
+      id="works"
+      ref={sectionRef}
+    >
       <div className="works-container">
         <div className="section-label">
           <span className="section-number">02</span>

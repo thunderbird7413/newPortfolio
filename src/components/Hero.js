@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef, useLayoutEffect } from 'react';
+import gsap from 'gsap';
 import './Hero.css';
 
 const Hero = () => {
