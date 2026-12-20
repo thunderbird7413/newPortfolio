@@ -1,134 +1,176 @@
 import React, { useState } from 'react';
 import './Services.css';
-import { IoCubeSharp } from "react-icons/io5";
-import { GiStoneSphere } from "react-icons/gi";
-import { IoDiamondSharp } from "react-icons/io5";
-import { TbHexagon3D } from "react-icons/tb";
-import { FaCloud } from "react-icons/fa";
+
+const skillGroups = [
+  {
+    name: 'Frontend',
+    description: 'Interfaces that feel fast, clear, and alive.',
+    skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS'],
+    project: 'Chalkline',
+    projectType: 'Real-time collaborative whiteboard',
+    metric: '75%',
+    metricLabel: 'fewer drawing preview events',
+    detail: 'Built a smoother live drawing experience with client-side throttling at 120 Hz.',
+    projectNote: 'React.js · Socket.IO · Canvas API',
+  },
+  {
+    name: 'Backend & APIs',
+    description: 'Reliable services, thoughtful APIs, and real-time systems.',
+    skills: ['Node.js', 'Express.js', 'FastAPI', 'REST APIs', 'WebSockets', 'Socket.IO'],
+    project: 'Skalrhealth.ai',
+    projectType: 'AI-powered patient communication',
+    metric: '71%',
+    metricLabel: 'lower P95 API latency',
+    detail: 'Introduced event-driven asynchronous notifications across patient communication workflows.',
+    projectNote: 'Node.js · Express.js · Azure OpenAI · Twilio',
+  },
+  {
+    name: 'Cloud & DevOps',
+    description: 'Cloud-native workflows designed for resilience and scale.',
+    skills: ['Microsoft Azure', 'Azure Functions', 'Azure Queue Storage', 'Docker', 'Git', 'GitHub Actions', 'CI/CD'],
+    project: 'Skalrhealth.ai',
+    projectType: 'Backend & cloud infrastructure internship',
+    metric: '2',
+    metricLabel: 'serverless Azure Functions',
+    detail: 'Used queues and serverless processing to improve delivery speed and fault handling.',
+    projectNote: 'Azure Functions · Queue Storage · SendGrid · Twilio',
+  },
+  {
+    name: 'Data systems',
+    description: 'Persistent, queryable data that keeps product state dependable.',
+    skills: ['MongoDB', 'MySQL', 'SQL'],
+    project: 'Chalkline',
+    projectType: 'Collaborative editing with persistent history',
+    metric: '100%',
+    metricLabel: 'state recovery across 10 client rejoins',
+    detail: 'Versioned action history and MongoDB persistence restored every tested client session.',
+    projectNote: 'MongoDB · versioned actions · automatic reconnection',
+  },
+  {
+    name: 'AI & Tooling',
+    description: 'Building interoperable AI tools with observable execution flows.',
+    skills: ['Python', 'MCP', 'JSON-RPC', 'OpenTelemetry'],
+    project: 'Nasiko',
+    projectType: 'MCP-enabled AI agent orchestration',
+    metric: '11',
+    metricLabel: 'developer interfaces',
+    detail: 'Connected MCP tools through REST APIs and CLI commands, with execution-level observability.',
+    projectNote: 'Python · FastAPI · MCP · JSON-RPC · OpenTelemetry',
+  },
+  {
+    name: '3D & Geospatial',
+    description: 'Making complex spatial data feel immediate and explorable.',
+    skills: ['Three.js', 'Mapbox', 'Threebox'],
+    project: 'Astrikos',
+    projectType: '3D geospatial intelligence platform',
+    metric: '2.2×',
+    metricLabel: 'rendering throughput',
+    detail: 'Used GPU instancing to render 100 buildings while reducing draw calls by 98.6%.',
+    projectNote: 'Three.js · Mapbox · Threebox',
+  },
+  {
+    name: 'Foundations',
+    description: 'Computer science fundamentals behind maintainable engineering.',
+    skills: ['C++', 'Data Structures & Algorithms', 'OOP', 'Operating Systems', 'DBMS', 'Computer Networks'],
+    project: 'Open source',
+    projectType: 'Contributions across omegaUp & OpenStreetMap',
+    metric: '10',
+    metricLabel: 'merged pull requests',
+    detail: 'Contributed bug fixes, code improvements, and automated tests across open-source projects.',
+    projectNote: 'omegaUp · OpenStreetMap (3DMR)',
+  },
+];
 
 const Services = () => {
-  const [openIndex, setOpenIndex] = useState(null); // State to track the open item index
+  const [activeGroupIndex, setActiveGroupIndex] = useState(0);
+  const [activeSkill, setActiveSkill] = useState(skillGroups[0].skills[0]);
+  const activeGroup = skillGroups[activeGroupIndex];
 
-  const servicesList = [
-    { icon: <IoCubeSharp style={{ fontSize: '2rem' }}/>,
-      name: 'Full Stack Development', 
-      description: 'Building robust web apps with modern frameworks, seamless APIs, and scalable architectures.',
-      subItems: [
-        "End-to-end web app architecture",
-        "RESTful API & database integration",
-        "Performance optimization & deployment",
-        "Authentication and role-based access",
-        "Scalable codebase using modern frameworks"
-      ]
-    },
-    { icon: <GiStoneSphere style={{ fontSize: '2rem' }}/>,
-      name: 'Frontend Development', 
-      description: 'Crafting responsive, pixel-perfect interfaces using React, Next.js, Tailwind CSS, and more.',
-      subItems: [
-        "Modern UI with React or Next.js",
-        "Mobile-first responsive layouts",
-        "State management (Redux, Context API)",
-        "SEO-friendly and accessible design",
-        "Interactive animations and transitions"
-      ]
-    },
-    { icon: <IoDiamondSharp style={{ fontSize: '2rem' }}/>,
-      name: 'Backend Development', 
-      description: 'Designing efficient backend systems using Node.js, Express, MongoDB, and RESTful APIs.',
-      subItems: [
-        "Node.js, Express, and database systems",
-        "REST & GraphQL API development",
-        "Real-time communication (Socket.IO)",
-        "Authentication (JWT, OAuth)",
-        "Serverless functions & cloud hosting"
-      ]
-    },
-    { icon: <TbHexagon3D style={{ fontSize: '2rem' }}/>,
-      name: ' Custom Software Solutions', 
-      description: 'End-to-end development of tailored applications, dashboards, automation tools, and SaaS platforms.',
-      subItems: [
-        "Business dashboards & admin panels",
-        "SaaS platforms & automation tools",
-        "Third-party API integration",
-        "Microservice architecture",
-        "Cloud-based scalable apps"
-      ]
-    },
-    { icon: <IoCubeSharp style={{ fontSize: '2rem' }}/>,
-      name: 'UI/UX Design', 
-      description: 'Wireframing, prototyping, and designing intuitive user experiences with a focus on us',
-      subItems: [
-        "Wireframing and prototyping",
-        "Interactive Figma-based design",
-        "Design systems and components",
-        "Usability testing & user feedback",
-        "Consistency across devices"
-      ]
-    },
-    ,
-    {
-      icon: <FaCloud style={{ fontSize: '2rem' }} />,
-      name: 'Cloud Services',
-      description: 'Scalable and secure cloud infrastructure solutions to power modern applications and workflows',
-      subItems: [
-        "Cloud architecture and deployment (AWS, Azure, GCP)",
-        "DevOps and CI/CD pipeline setup",
-        "Serverless and microservices infrastructure",
-        "Cloud migration and optimization",
-        "Monitoring, security, and compliance"
-      ]
-    }
-  ];
-
-  const handleItemClick = (index) => {
-    setOpenIndex(openIndex === index ? null : index); // Toggle open/close
+  const selectGroup = (index) => {
+    setActiveGroupIndex(index);
+    setActiveSkill(skillGroups[index].skills[0]);
   };
 
   return (
-    <section className="services-section" id="services">
-      <div className="services-container">
-        <div className="services-left">
-          <div className="section-label">
-            <span className="section-number">01</span>
-            <span className="section-title">SERVICES</span>
+    <section className="services-section" id="services" aria-labelledby="toolkit-heading">
+      <div className="toolkit-container">
+        <div className="toolkit-heading">
+          <div>
+            <div className="section-label">
+              <span className="section-number">01</span>
+              <span className="section-title">THE TOOLKIT</span>
+            </div>
+            <h2 id="toolkit-heading">The tools<br />behind the work.</h2>
           </div>
-          <h2>Empowering You with Smart Solutions.</h2>
-          <button className="learn-more-button">
-            GO AHEAD 
-          </button>
         </div>
-        <div className="services-right">
-          <ul className="services-list">
-            {servicesList.map((service, index) => (
-              <li 
-                key={index} 
-                className={`service-item ${openIndex === index ? 'open' : ''}`}
-                onClick={() => handleItemClick(index)} // Add click handler
+
+        <div className="toolkit-console">
+          <nav className="toolkit-categories" aria-label="Skill categories">
+            <p className="toolkit-nav-label"></p>
+            {skillGroups.map((group, index) => (
+              <button
+                key={group.name}
+                type="button"
+                className={`toolkit-category ${activeGroupIndex === index ? 'active' : ''}`}
+                onClick={() => selectGroup(index)}
+                aria-pressed={activeGroupIndex === index}
               >
-                <div className="service-header">
-                  <div className="service-icon">{service.icon}</div>
-                  <span className="service-name">{service.name}</span>
-                  <div className="service-plus">{openIndex === index ? '-' : '+'}</div> {/* Change icon */}
-                </div>
-                {openIndex === index && (
-                  <div className="service-details">
-                    <p>{service.description}</p>
-                    {service.subItems && service.subItems.length > 0 && (
-                      <ul className="service-sub-items">
-                        {service.subItems.map((subItem, subIndex) => (
-                          <li key={subIndex}>{subItem}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                )}
-              </li>
+                <span className="toolkit-category-index">0{index + 1}</span>
+                <span>{group.name}</span>
+                <span className="toolkit-category-arrow" aria-hidden="true">↗</span>
+              </button>
             ))}
-          </ul>
+            <a className="toolkit-contact-link" href="#contact">Have a project? <span>Let’s talk ↗</span></a>
+          </nav>
+
+          <div className="toolkit-display" key={activeGroup.name}>
+            {/* <div className="toolkit-display-top">
+              <span className="toolkit-overline">DISCIPLINE / 0{activeGroupIndex + 1}</span>
+              <span className="toolkit-status"><i /> IN PRACTICE</span>
+            </div> */}
+
+            <h3>{activeGroup.name}</h3>
+            <p className="toolkit-description">{activeGroup.description}</p>
+
+            <div className="toolkit-skill-list" aria-label={`${activeGroup.name} technologies`}>
+              {activeGroup.skills.map((skill, index) => (
+                <button
+                  type="button"
+                  key={skill}
+                  className={`toolkit-skill ${activeSkill === skill ? 'selected' : ''}`}
+                  onClick={() => setActiveSkill(skill)}
+                  aria-pressed={activeSkill === skill}
+                  style={{ '--skill-index': index }}
+                >
+                  {skill}
+                  <span aria-hidden="true">↗</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="toolkit-proof">
+              {/* <div className="toolkit-proof-heading">
+                <span>CATEGORY CASE STUDY</span>
+                <span className="toolkit-proof-skill">SELECTED · {activeSkill}</span>
+              </div> */}
+              <div className="toolkit-proof-content">
+                <div className="toolkit-metric">
+                  <strong>{activeGroup.metric}</strong>
+                  <span>{activeGroup.metricLabel}</span>
+                </div>
+                <div className="toolkit-proof-copy">
+                  <p className="toolkit-project-name">{activeGroup.project}</p>
+                  <p className="toolkit-project-type">{activeGroup.projectType}</p>
+                  <p className="toolkit-project-detail">{activeGroup.detail}</p>
+                  <span className="toolkit-project-stack">{activeGroup.projectNote}</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 };
 
-export default Services; 
+export default Services;

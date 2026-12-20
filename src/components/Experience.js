@@ -4,25 +4,37 @@ import './Experience.css';
 const Experience = () => {
   const experienceEntries = [
     {
-      year: '2025 - Present',
-      title: 'Backend Developer',
+      year: 'Jan 2026 - Apr 2026',
+      title: 'Web Development Head',
+      company: 'Career Development Cell, IIT Roorkee',
+      description: 'Led a 5-member team in redesigning and deploying the event website for 800+ participants and 50+ events.',
+    },
+    {
+      year: 'May 2025 - July 2025',
+      title: 'Backend Developer and Cloud Infrastructure Intern',
+      company: 'Skalrhealth.ai',
+      description: 'Engineered an AI-powered patient communication backend and Asynchronous Notification processing system.',
+    },
+    {
+      year: 'Apr 2025 - May 2025',
+      title: 'Backend Developer Intern',
       company: 'Anugat AI',
-      description: 'Developed backend architecture of 2 useful products.',
+      description: 'Engineered the Backend of Samayak(University Managment System) and Sarthak(AI Chatbot)',
     },
     {
-      year: '2024',
-      title: 'Full Stack Developer',
+      year: 'Feb 2024 - May 2025',
+      title: 'Development Head',
       company: 'UBA IIT Roorkee',
-      description: 'Built responsive user interfaces with modern JavaScript frameworks.',
+      description: `Maintained and updated the organization's web platform, contributing frontend development and site updates.`,
     },
     {
-      year: '2023-MID',
-      title: 'Backend Developer',
+      year: 'Sept 2023 - Oct 2023',
+      title: 'Developer',
       company: 'Thomso IIT Roorkee',
-      description: 'Created and maintained the backend of the Thomso Website.',
+      description: `Responsible for handling the overall development of the Thomso'23 Website.`,
     },
     {
-      year: '2023-START',
+      year: 'Jan 2023 - Dec 2023',
       title: 'Mentor',
       company: 'Physics Wallah',
       description: 'Mentored a batch of students for their JEE preparation.',
@@ -63,7 +75,7 @@ const Experience = () => {
     <section className="experience-section" id="experience">
       <div className="experience-container">
         <div className="section-label">
-          <span className="section-number">06</span> {/* Updated section number */}
+          <span className="section-number">04</span>
           <span className="section-title">EXPERIENCE</span>
         </div>
         <h2>My Journey</h2>

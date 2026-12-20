@@ -9,25 +9,35 @@ const Navbar = () => {
     setIsOpen(!isOpen);
   };
 
+  const closeMenu = () => setIsOpen(false);
+
   return (
     <nav className="navbar">
       <div className="navbar-logo">
         {/* Placeholder for logo */}
         <span className="navbar-logo-end">Portfolio.</span>
       </div>
-      <button className="hamburger-icon" onClick={toggleMenu}>
-        &#9776; {/* Hamburger icon character */}
-      </button>
       <ul className={`navbar-links ${isOpen ? 'open' : ''}`}>
-        <li className="navbar-item home-icon"><a href="#"><IoMdHome /></a></li>
-        <li className="navbar-item"><a href="#services">SERVICES</a></li>
-        <li className="navbar-item"><a href="#works">WORKS</a></li>
-        <li className="navbar-item"><a href="#about">ABOUT</a></li>
-        <li className="navbar-item"><a href="#experience">EXPERIENCE</a></li>
-        <li className="navbar-item"><a href="#contact">CONTACT</a></li>
+        <li className="navbar-item home-icon"><a href="#top" onClick={closeMenu} aria-label="Back to top"><IoMdHome /></a></li>
+        <li className="navbar-item"><a href="#services" onClick={closeMenu}>TOOLKIT</a></li>
+        <li className="navbar-item"><a href="#works" onClick={closeMenu}>WORKS</a></li>
+        <li className="navbar-item"><a href="#about" onClick={closeMenu}>ABOUT</a></li>
+        <li className="navbar-item"><a href="#experience" onClick={closeMenu}>EXPERIENCE</a></li>
+        <li className="navbar-item"><a href="#contact" onClick={closeMenu}>CONTACT</a></li>
       </ul>
-      <div className="navbar-logo-end">
-        Explore
+      <div className="navbar-actions">
+        <a
+          className="navbar-resume"
+          href="/Vinayak-Jat-Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open resume in a new tab"
+        >
+          RESUME <span aria-hidden="true">↗</span>
+        </a>
+        <button className="hamburger-icon" onClick={toggleMenu} aria-label="Toggle navigation" aria-expanded={isOpen}>
+          &#9776;
+        </button>
       </div>
     </nav>
   );
