@@ -128,7 +128,6 @@ test('links projects to the supplied live demos and Nasiko pull request', () => 
     ['McDonald’s 2.0', 'McDonald’s 2.0 live demo', 'https://mcdonalds-second-gen.vercel.app/'],
     ['Cinequest', 'Cinequest live demo', 'https://cinequest.vercel.app/'],
     ['Yagya Industries', 'Yagya Industries live demo', 'https://www.yagyaindustries.com/'],
-    ['UBA IITR', 'UBA IITR live demo', 'https://uba.iitr.ac.in/'],
   ];
 
   projectLinks.forEach(([title, linkName, url]) => {

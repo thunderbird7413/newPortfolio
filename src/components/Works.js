@@ -2,10 +2,8 @@ import React, { useState } from 'react';
 import './Works.css';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import CareerPathFinder from '../images/career-path-finder.png';
-import Astriverse from '../images/Astriverse.png';
 import Apple from "../images/Apple.png";
 import Cinequest from "../images/Cinequest.png";
-import UBA from "../images/UBA.png";
 import McDonalds from "../images/McDonalds.png";
 import Yagya from "../images/yagya.png";
 
@@ -132,24 +130,6 @@ const Works = () => {
       imageAlt: 'Yagya Industries project screenshot',
       githubLink: null,
       liveLink: 'https://www.yagyaindustries.com/',
-    },
-    {
-      label: '3D Geospatial Analytics',
-      title: 'Astriverse',
-      description: 'A platform that helps decision-makers derive insights, collaborate, and communicate findings through an interactive 3D interface for visualizing complex datasets.',
-      technologies: ['Next.js', 'Three.js', 'Threebox', 'Mapbox GL JS', 'Node.js', 'Express.js', 'Socket.IO', 'MongoDB'],
-      imageUrl: Astriverse,
-      githubLink: null,
-      liveLink: null,
-    },
-    {
-      label: 'Rural Development Platform',
-      title: 'UBA IITR',
-      description: 'Developing and automating key modules of the UBA website, including secure authentication, database integration, and RESTful APIs using Node.js, Express.js, and MongoDB. Improved data management and accessibility for a rural development initiative.',
-      technologies: ['React.js', 'MongoDB', 'Node.js', 'Express.js'],
-      imageUrl: UBA,
-      githubLink: null,
-      liveLink: 'https://uba.iitr.ac.in/',
     },
   ];
 
